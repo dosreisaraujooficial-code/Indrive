@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Indrive | Investimentos</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: #111;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-header .icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #00ff66, #00cc44);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #000;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .tab {
+      padding: 8px 18px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab.active {
+      background: #00ff66;
+      color: #000;
+    }
+
+    .tab .bar {
+      width: 3px;
+      height: 14px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 20px 16px 100px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .big-logo {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(145deg, #00ff66, #00aa33);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 900;
+      color: #003311;
+      box-shadow: 
+        0 0 30px rgba(0, 255, 102, 0.4),
+        0 10px 20px rgba(0,0,0,0.5),
+        inset 0 2px 10px rgba(255,255,255,0.3);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .big-logo::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, transparent 40%, rgba(255,255,255,0.15));
+      pointer-events: none;
+    }
+
+    .today-card {
+      flex: 1;
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid #00ff6633;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .today-card:active {
+      transform: scale(0.98);
+      border-color: #00ff66;
+    }
+
+    .today-card .label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .today-card .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Period Cards */
+    .period-cards {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .period-card {
+      flex: 1;
+      background: linear-gradient(145deg, #1a1a1a, #111);
+      border: 1px solid #00ff6633;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 0 15px rgba(0, 255, 102, 0.1);
+    }
+
+    .period-card .label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .period-card .value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* History Section */
+    .history-section {
+      background: #111;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid #222;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .history-header h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .ver-todos {
+      color: #00ff66;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .deposit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .deposit-item:last-child {
+      border-bottom: none;
+    }
+
+    .deposit-icon {
+      width: 40px;
+      height: 40px;
+      background: #00ff66;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .deposit-info {
+      flex: 1;
+    }
+
+    .deposit-info .title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .deposit-info .date {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .deposit-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #00ff66;
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: 30px 10px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111;
+      border-top: 1px solid #222;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 18px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #666;
+      font-size: 11px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: #00ff66;
+    }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: #1a1a1a;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px 40px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: #444;
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .modal p {
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .input-group span {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00ff66;
+    }
+
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel {
+      background: #333;
+      color: #fff;
+    }
+
+    .btn-confirm {
+      background: #00ff66;
+      color: #000;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Full History Modal */
+    .full-history {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    /* Investimentos placeholder */
+    .invest-placeholder {
+      text-align: center;
+      padding: 80px 20px;
+      color: #666;
+    }
+
+    .invest-placeholder h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #aaa;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #00ff66;
+      color: #000;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Hide content when switching tabs */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-header">
+      <div class="icon">iD</div>
+      <span>Indrive</span>
+    </div>
+    <div class="tabs">
+      <div class="tab active" data-tab="indrive">
+        <span class="bar"></span>
+        Indrive
+      </div>
+      <div class="tab" data-tab="investimentos">
+        Investimentos
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- INDIVE TAB -->
+    <div id="tab-indrive" class="tab-content active">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="big-logo">iD</div>
+        <div class="today-card" id="openTodayModal">
+          <div class="label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00ff66" stroke-width="2">
+              <rect x="2" y="6" width="20" height="14" rx="2"/>
+              <path d="M2 10h20"/>
+            </svg>
+            Quanto fiz hoje?
+          </div>
+          <div class="value" id="todayValue">R$ 0,00</div>
+        </div>
+      </div>
+
+      <!-- Period Cards -->
+      <div class="period-cards">
+        <div class="period-card">
+          <div class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff66" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            Este mês
+          </div>
+          <div class="value" id="monthValue">R$ 0,00</div>
+        </div>
+        <div class="period-card">
+          <div class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff66" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+              <path d="M9 16l2 2 4-4"/>
+            </svg>
+            Esta semana
+          </div>
+          <div class="value" id="weekValue">R$ 0,00</div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="history-section">
+        <div class="history-header">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00ff66" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            Últimos depósitos
+          </h3>
+          <div class="ver-todos" id="openFullHistory">
+            Ver todos ›
+          </div>
+        </div>
+        <div id="depositsList">
+          <div class="empty-history">Nenhum depósito ainda.<br>Toque em "Quanto fiz hoje?" para adicionar.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVESTIMENTOS TAB -->
+    <div id="tab-investimentos" class="tab-content">
+      <div class="invest-placeholder">
+        <h2>Investimentos</h2>
+        <p>Em breve você poderá acompanhar seus investimentos aqui.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Início</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+      <span>Estatísticas</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-3.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      <span>Carteira</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      <span>Configurações</span>
+    </div>
+  </div>
+
+  <!-- Modal Adicionar Valor -->
+  <div class="modal-overlay" id="todayModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>Quanto você fez hoje?</h2>
+      <p>Digite o valor do depósito</p>
+      <div class="input-group">
+        <span>R$</span>
+        <input type="number" id="valueInput" placeholder="0,00" inputmode="decimal" step="0.01" min="0">
+      </div>
+      <div class="modal-buttons">
+        <button class="btn btn-cancel" id="cancelModal">Cancelar</button>
+        <button class="btn btn-confirm" id="confirmValue">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ver Todos -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <h2>Todos os depósitos</h2>
+      <div class="full-history" id="fullHistoryList"></div>
+      <div class="modal-buttons" style="margin-top: 20px;">
+        <button class="btn btn-cancel" id="closeHistory" style="flex: 1;">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Valor adicionado!</div>
+
+  <script>
+    // ========== DATA ==========
+    let data = {
+      today: 0,
+      month: 0,
+      week: 0,
+      deposits: []
+    };
+
+    // Load from localStorage
+    function loadData() {
+      const saved = localStorage.getItem('indrive_data');
+      if (saved) {
+        data = JSON.parse(saved);
+        // Reset today if it's a new day
+        const lastDate = localStorage.getItem('indrive_last_date');
+        const today = new Date().toDateString();
+        if (lastDate !== today) {
+          data.today = 0;
+          localStorage.setItem('indrive_last_date', today);
+        }
+        // Check week/month reset (simple version)
+        checkPeriodReset();
+      }
+      updateUI();
+    }
+
+    function saveData() {
+      localStorage.setItem('indrive_data', JSON.stringify(data));
+      localStorage.setItem('indrive_last_date', new Date().toDateString());
+    }
+
+    function checkPeriodReset() {
+      // Simple week/month check could be improved
+      // For now we keep accumulating
+    }
+
+    // ========== FORMAT ==========
+    function formatMoney(value) {
+      return 'R$ ' + value.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      const hours = String(d.getHours()).padStart(2, '0');
+      const mins = String(d.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year} • ${hours}:${mins}`;
+    }
+
+    // ========== UI UPDATE ==========
+    function updateUI() {
+      document.getElementById('todayValue').textContent = formatMoney(data.today);
+      document.getElementById('monthValue').textContent = formatMoney(data.month);
+      document.getElementById('weekValue').textContent = formatMoney(data.week);
+
+      const list = document.getElementById('depositsList');
+      if (data.deposits.length === 0) {
+        list.innerHTML = '<div class="empty-history">Nenhum depósito ainda.<br>Toque em "Quanto fiz hoje?" para adicionar.</div>';
+      } else {
+        // Show only last 3
+        const last3 = data.deposits.slice(0, 3);
+        list.innerHTML = last3.map(dep => `
+          <div class="deposit-item">
+            <div class="deposit-icon">iD</div>
+            <div class="deposit-info">
+              <div class="title">Depósito via Indrive</div>
+              <div class="date">${formatDate(dep.date)}</div>
+            </div>
+            <div class="deposit-value">+ ${formatMoney(dep.value)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ========== MODALS ==========
+    const todayModal = document.getElementById('todayModal');
+    const historyModal = document.getElementById('historyModal');
+    const valueInput = document.getElementById('valueInput');
+
+    document.getElementById('openTodayModal').addEventListener('click', () => {
+      valueInput.value = '';
+      todayModal.classList.add('show');
+      setTimeout(() => valueInput.focus(), 300);
+    });
+
+    document.getElementById('cancelModal').addEventListener('click', () => {
+      todayModal.classList.remove('show');
+    });
+
+    document.getElementById('confirmValue').addEventListener('click', () => {
+      const raw = valueInput.value.replace(',', '.');
+      const value = parseFloat(raw);
+
+      if (!value || value <= 0) {
+        valueInput.focus();
+        return;
+      }
+
+      // Update data
+      data.today += value;
+      data.month += value;
+      data.week += value;
+
+      data.deposits.unshift({
+        value: value,
+        date: new Date().toISOString()
+      });
+
+      saveData();
+      updateUI();
+      todayModal.classList.remove('show');
+
+      // Toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+
+    // Close modal on overlay click
+    todayModal.addEventListener('click', (e) => {
+      if (e.target === todayModal) todayModal.classList.remove('show');
+    });
+
+    // Full History
+    document.getElementById('openFullHistory').addEventListener('click', () => {
+      const list = document.getElementById('fullHistoryList');
+      if (data.deposits.length === 0) {
+        list.innerHTML = '<div class="empty-history">Nenhum depósito registrado.</div>';
+      } else {
+        list.innerHTML = data.deposits.map(dep => `
+          <div class="deposit-item">
+            <div class="deposit-icon">iD</div>
+            <div class="deposit-info">
+              <div class="title">Depósito via Indrive</div>
+              <div class="date">${formatDate(dep.date)}</div>
+            </div>
+            <div class="deposit-value">+ ${formatMoney(dep.value)}</div>
+          </div>
+        `).join('');
+      }
+      historyModal.classList.add('show');
+    });
+
+    document.getElementById('closeHistory').addEventListener('click', () => {
+      historyModal.classList.remove('show');
+    });
+
+    historyModal.addEventListener('click', (e) => {
+      if (e.target === historyModal) historyModal.classList.remove('show');
+    });
+
+    // ========== TABS ==========
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ========== INIT ==========
+    loadData();
+  </script>
+</body>
+</html>
